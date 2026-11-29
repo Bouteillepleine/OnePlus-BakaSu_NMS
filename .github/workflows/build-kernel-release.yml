@@ -989,7 +989,7 @@ jobs:
           OUT_DIR: managers
         run: |
           set -euo pipefail
-          DRIVER_VER="$(for z in downloaded-artifacts/AK3_*.zip; do n="$(basename "$z" .zip)"; IFS=_ read -ra p <<< "${n#AK3_}"; echo "${p[4]:-}"; done | sort -u)"
+          DRIVER_VER="$(for z in downloaded-artifacts/AK3_*.zip; do n="$(basename "$z" .zip)"; IFS=_ read -ra p <<< "${n#AK3_}"; echo "${p[3]:-}"; done | sort -u)"
           if ! [[ "$DRIVER_VER" =~ ^[0-9]+$ ]]; then
             echo "::warning::the AK3 zips do not agree on one driver build ($(echo $DRIVER_VER | tr '\n' ' ')); not attaching a manager"
             exit 0
@@ -1258,7 +1258,7 @@ jobs:
             RK_STATE="❌"
           fi
           if [ "${{ inputs.debug }}" = "true" ]; then
-            DBG_STATE="✅ · \`debug_<device>_<OS>.zip\` per device in the Assets (vmlinux, System.map, Module.symvers)"
+            DBG_STATE="✅ · \`debug_<device>.zip\` per device in the Assets (vmlinux, System.map, Module.symvers)"
           else
             DBG_STATE="❌"
           fi
