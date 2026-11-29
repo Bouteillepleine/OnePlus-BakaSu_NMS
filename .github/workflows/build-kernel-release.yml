@@ -466,9 +466,9 @@ jobs:
             echo "| 🐞 Debug artifacts | ${{ inputs.debug && '✅' || '❌' }} |"
             echo ""
             echo ""
-            echo "**NoMount (hookless)** — \`Bouteillepleine/NoMount-Suite\`, version \`${{ steps.set-matrix.outputs.nomount_version }}\`"
+            echo "**NoMount (hookless)**: \`Bouteillepleine/NoMount-Suite\`, version \`${{ steps.set-matrix.outputs.nomount_version }}\`"
             echo ""
-            echo "**SUSFS** — \`simonpunk/susfs4ksu\` · "'${{ steps.set-matrix.outputs.susfs_plan }}'
+            echo "**SUSFS**: \`simonpunk/susfs4ksu\` · "'${{ steps.set-matrix.outputs.susfs_plan }}'
             echo ""
           } >> "$GITHUB_STEP_SUMMARY"
           
@@ -1164,14 +1164,14 @@ jobs:
           fi
 
           if [ "${{ inputs.enable_bore }}" = "true" ]; then
-            if [ "${{ inputs.bore_default_on }}" = "true" ]; then BORE_STATE="compiled in and **active from boot**"; else BORE_STATE="compiled in but **dormant** — enable at \`/proc/sys/kernel/sched_bore\`"; fi
+            if [ "${{ inputs.bore_default_on }}" = "true" ]; then BORE_STATE="compiled in and **active from boot**"; else BORE_STATE="compiled in but **dormant**, enable at \`/proc/sys/kernel/sched_bore\`"; fi
           else
             BORE_STATE="not built into this release"
           fi
           cat << EOF > release_notes.md
           # BakaSU 📦 NoMount (v$NOMOUNT_VERSION)
           
-          **A custom OnePlus kernel + a mountless hiding add-on.** Two downloads: flash the kernel, then add the module on top.
+          **A custom OnePlus kernel + a mountless hiding add-on.** Two downloads: flash the kernel, then add the module on top. For OxygenOS and ColorOS 16 and 17.
 
           ---
 
@@ -1183,9 +1183,9 @@ jobs:
           | 2️⃣ **BakaSU Manager** | $MGR_TABLE_ASSET | upstream CI, fetched at release time | $MGR_TABLE_HOW |
           | 3️⃣ **NoMount Suite** | \`$MOD_ASSET\` | the separate [NoMount project](${{ github.server_url }}/${MOD_REPO}/releases/latest) | BakaSU Manager → Modules → Install from storage |
 
-          > The kernel has NoMount **compiled in but dormant** — the **NoMount Suite module activates it**. You need both.
+          > The kernel has NoMount **compiled in but dormant**. The **NoMount Suite module activates it**. You need both.
 
-          ## 🔴 REQUIRED — Step 3: install NoMount Suite
+          ## 🔴 Step 3 (required): install NoMount Suite
 
           After flashing the kernel and rebooting:
 
@@ -1205,7 +1205,7 @@ jobs:
 
           App freezers (NoActive, Freezeit…) freeze background apps to save battery. [Re-Kernel](https://github.com/Sakion-Team/Re-Kernel) tells them when a frozen app gets a binder call, signal or network packet, so it can be woken briefly instead of hanging. Skip it if you don't use such an app.
 
-          Pick the zip with the **same device name** as your kernel zip — each one is built for that exact kernel and will not load on another:
+          Pick the zip with the **same device name** as your kernel zip. Each one is built for that exact kernel and will not load on another:
 
           $RK_LIST
 
@@ -1280,11 +1280,11 @@ jobs:
           |---|---|---|
           | **AutoFDO** | Profile-guided codegen using Google's own AOSP profile, matched to each kernel sublevel. Hot/cold code is split so the hot path stays in cache. | automatic on targets whose tree ships a profile |
           | **MLGO** | ML-guided register allocation (the AOT eviction model inside AOSP clang). | automatic where the toolchain carries the model |
-          | **BORE** | Burst-Oriented Response Enhancer — the scheduler favours tasks that burn less CPU in a burst, which tends to help interactive work (UI, compositor, games) under load. | $BORE_STATE |
-          | **ADIOS** | Adaptive Deadline I/O Scheduler — predicts each request's device time, keeps reads ahead of background writes and honours I/O priorities. On a OnePlus 15 under background writes, cold app launches were 43% faster than with mq-deadline. | $ADIOS_STATE |
+          | **BORE** | Burst-Oriented Response Enhancer: the scheduler favours tasks that burn less CPU in a burst, which tends to help interactive work (UI, compositor, games) under load. | $BORE_STATE |
+          | **ADIOS** | Adaptive Deadline I/O Scheduler: predicts each request's device time, keeps reads ahead of background writes and honours I/O priorities. On a OnePlus 15 under background writes, cold app launches were 43% faster than with mq-deadline. | $ADIOS_STATE |
 
           > AutoFDO and MLGO are pure codegen: no ABI change, no runtime knob. BORE is a scheduler
-          > change and **is** tunable at runtime — \`/proc/sys/kernel/sched_bore\` (1 = on, 0 = off, no
+          > change and **is** tunable at runtime: \`/proc/sys/kernel/sched_bore\` (1 = on, 0 = off, no
           > reboot), plus the \`sched_burst_*\` knobs beside it. Measured **0 CRC drift across 19388
           > exports**, so no vendor module can fail to load because of it.
           > ADIOS switches back to mq-deadline at runtime too: write \`mq-deadline\` to
@@ -1299,7 +1299,7 @@ jobs:
 
           **Feature key:** 🐦 HMBIRD · 🫥 NoMount · 🚀 BBR · 🛡️ BBG · 🌐 TTL · 🧱 IP_SET & IPv6 NAT · 🔧 Unicode Fix · 💻 Droidspaces · 🔃 NTSync · 🧠 BORE
 
-          > 6.12 kernels ship a leaner set (no BBG/Droidspaces/NTSync); SM8750/MT6991 devices add HMBIRD.
+          > Features differ per device: each row lists what that ZIP has.
 
           <details>
           <summary>📥 Expand the full list of ${#device_info[@]} device downloads</summary>
@@ -1453,7 +1453,7 @@ jobs:
           fi
           cat << EOF >> release_notes.md
           ### 🛡️ Hiding & Security
-          - **NoMount (hookless VFS redirection)** — modules served with **no mounts**, so there's no overlay/bind mount for a detector to find (`CONFIG_NOMOUNT=y`).
+          - **NoMount (hookless VFS redirection)**: modules served with **no mounts**, so there's no overlay/bind mount for a detector to find (`CONFIG_NOMOUNT=y`).
           - Ptrace-leak fix (kernels < 5.16), Unicode path fix.
           
           ### 🚀 Performance & Networking
@@ -1462,7 +1462,7 @@ jobs:
           - LTO + ccache builds, general memory/I/O/scheduler tuning.
           
           ### 🔧 System
-          - HMBIRD SCX (SM8750/MT6991), NTSync, Droidspaces, TMPFS xattr/ACL.
+          - HMBIRD on the 6.6 builds, TMPFS xattr and ACL.
           
           ---
           
@@ -1484,7 +1484,7 @@ jobs:
           cat << EOF >> release_notes.md
           - **BakaSU Manager** build **${MGR_BUILD}**, fetched from the upstream [Build Manager run ${MGR_RUN}](https://github.com/Baka-SU/BakaSU/actions/runs/${MGR_RUN}) at commit \`${MGR_SHA:0:8}\`${MGR_NOTE}:
             - \`${MGR_NORMAL}\`: the plain package${NPKG}, arm64-v8a only
-            No spoofed package is attached. Upstream dropped that build in [\`01c11c7\`](https://github.com/Baka-SU/BakaSU/commit/01c11c7) on 2026-10-31 — Magisk removed Hide Magisk in v31.1, and upstream points at [HMA](https://github.com/Dr-TSNG/Hide-My-Applist) or its fork [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) for hiding the manager from an installed-package scan.
+            No spoofed package is attached. Upstream dropped that build in [\`01c11c7\`](https://github.com/Baka-SU/BakaSU/commit/01c11c7) on 2026-10-31: Magisk removed Hide Magisk in v31.1, and upstream points at [HMA](https://github.com/Dr-TSNG/Hide-My-Applist) or its fork [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) for hiding the manager from an installed-package scan.
           EOF
           else
           cat << EOF >> release_notes.md
@@ -1516,7 +1516,7 @@ jobs:
           5. In **BakaSU Manager**, install the **NoMount Suite** module (Modules → Install from storage → the NoMount Suite ZIP from this release). Remove any existing metamodule and reboot first if you have one.
           6. Reboot the device.
 
-          > **NoMount is built into the kernel** and driven by the **NoMount Suite** metamodule (included in this release). Flash the kernel ZIP, flash NoMount Suite, then reboot — hiding is served **mountlessly**, with no overlay mounts.
+          > **NoMount is built into the kernel** and driven by the **NoMount Suite** metamodule (included in this release). Flash the kernel ZIP, flash NoMount Suite, then reboot. Hiding is served **mountlessly**, with no overlay mounts.
 
           ---
           
