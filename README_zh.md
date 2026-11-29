@@ -16,13 +16,46 @@
 - **内核**：`AK3_<机型>_….zip`，已编译 `CONFIG_NOMOUNT=y`。单独刷入时 NoMount 处于休眠状态，不会生效。
 - **NoMount Suite**：`00_NoMount-Module-vX.Y.Z.zip`（位于 Assets 列表顶部），负责启用 NoMount，并提供规则、WebUI 与伪装功能。
 
+## 功能
+
+✅ 所有构建 · ☑️ 部分机型 · ⚙️ 可选 · – 不包含
+
+| 功能 | 5.10 | 5.15 | 6.1 | 6.6 | 6.12 |
+|---|:-:|:-:|:-:|:-:|:-:|
+| BakaSU root | ✅ | ✅ | ✅ | ✅ | ✅ |
+| NoMount | ✅ | ✅ | ✅ | ✅ | ✅ |
+| SUSFS v2.4.0 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 高危 CVE 修复 | 9 | 13 | 18 | 19 | 17 |
+| BORE CPU 调度器 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| ADIOS I/O 调度器 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| BBRv3 与 ECN (TCP) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| WireGuard | ✅ | ✅ | ✅ | ✅ | ✅ |
+| IP sets、IPv6 NAT、TTL target | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Unicode 修复 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| BBG LSM | ✅ | ✅ | ✅ | ✅ | ⚙️ |
+| HMBIRD 调度器 | – | – | – | ✅ | ☑️ |
+| AutoFDO | – | – | – | ☑️ | ☑️ |
+| MLGO 寄存器分配 | ☑️ | ☑️ | ☑️ | ☑️ | ☑️ |
+| NTSync | ⚙️ | ⚙️ | ⚙️ | ⚙️ | ⚙️ |
+| Droidspaces | ⚙️ | ⚙️ | ⚙️ | ⚙️ | ⚙️ |
+| 额外优化补丁 | ⚙️ | ⚙️ | ⚙️ | ⚙️ | ⚙️ |
+| -O3 编译 | ⚙️ | ⚙️ | ⚙️ | ⚙️ | ⚙️ |
+| Re-Kernel 模块 | ⚙️ | ⚙️ | ⚙️ | ⚙️ | ⚙️ |
+
+各项说明与可选功能见 [英文 README](README.md#features)。
+
+> [!CAUTION]
+> 请用完整的 `uname -r` 匹配 ZIP，而不只是内核版本号。OnePlus 15 上若刷入 16.0.10.601 另一侧的 ZIP，会卡在开机画面。详见 [compatibility.md](compatibility.md)。每个 Release 的 `00_DOWNLOADS.md` 列出了全部 ZIP 及其 SHA256。
+
+构建同时覆盖 OxygenOS 与 ColorOS 16、17。ZIP 名中的 `android16-6.12` 是 GKI 分支，不是系统版本。
+
 ## 安装
 
 前提：已解锁 Bootloader、已备份原厂 `boot.img`、已安装 [Kernel Flasher](https://github.com/fatalcoder524/KernelFlasher/releases)。
 
 1. 从 [最新 Release](https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS/releases/latest) 下载与你的**机型 / 系统版本 / 内核版本完全对应**的内核 ZIP，以及 `00_NoMount-Module-…zip`。
 2. 用 **Kernel Flasher**（或 BakaSU 管理器）刷入内核 ZIP。
-3. 安装 Release 中附带的 BakaSU 管理器 APK（普通版或 spoofed 版，二选一）。请使用附带的版本：管理器与内核驱动必须来自同一构建，否则无法通信。
+3. 安装 Release 中附带的 BakaSU 管理器 APK（普通版；若 Release 附带 spoofed 版，也可改用它）。请使用附带的版本：管理器与内核驱动必须来自同一构建，否则无法通信。
 4. BakaSU 管理器 → **模块 → 从本地安装** → 选择 `00_NoMount-Module-…zip`。如已安装其他元模块（metamodule），请先删除并重启：同一时间只能启用一个。
 5. 重启后打开 BakaSU 管理器 → NoMount Suite → 打开，WebUI 应显示 **Active**。
 
