@@ -279,6 +279,8 @@ Appreciated, never expected.
 - **[WildKernels/OnePlus_KernelSU_SUSFS](https://github.com/WildKernels/OnePlus_KernelSU_SUSFS)**, the excellent OnePlus build framework this is forked from
 - **[simonpunk/susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu)**, SUSFS, patched into every kernel here
 - **OnePlusOSS**, kernel source
+- **[BORE](https://github.com/firelzrd/bore-scheduler)** and **[ADIOS](https://github.com/firelzrd/adios)** by Masahito Suzuki (firelzrd)
+- **[Re-Kernel](https://github.com/Sakion-Team/Re-Kernel)** by Sakion Team
 - Community testers and contributors
 
 ---
