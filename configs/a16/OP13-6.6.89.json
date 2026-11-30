@@ -7,7 +7,7 @@
   "kernel_version": "6.6",
   "os_version": "A16",
   "lto": "none",
-  "zyc_compiler": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/70a12c4fe88940ab2b0e6d763492dffa2f07e15a/clang-r547379.tar.gz",
+  "zyc_compiler": "https://github.com/Bouteillepleine/Clang/releases/download/19.1.2-20261130-release/Clang-19.1.2-20261130.tar.gz",
   "c_compiler": "kernel_platform/prebuilts/clang/host/linux-x86/clang-r510928/bin",
   "rust_compiler": "",
   "bindgen": "",
