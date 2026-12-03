@@ -1164,7 +1164,7 @@ jobs:
           cat << EOF > release_notes.md
           # BakaSU 📦 NoMount (v$NOMOUNT_VERSION)
           
-          **A custom OnePlus kernel + a mountless hiding add-on.** Two downloads: flash the kernel, then add the module on top. For OxygenOS and ColorOS 16 and 17.
+          **A custom OnePlus kernel + a mountless hiding add-on.** The kernel works alone; add the module on top for NoMount. For OxygenOS and ColorOS 16 and 17.
 
           ---
 
@@ -1176,9 +1176,9 @@ jobs:
           | 2️⃣ **BakaSU Manager** | $MGR_TABLE_ASSET | upstream CI, fetched at release time | $MGR_TABLE_HOW |
           | 3️⃣ **NoMount Suite** | \`$MOD_ASSET\` | the separate [NoMount project](${{ github.server_url }}/${MOD_REPO}/releases/latest) | BakaSU Manager → Modules → Install from storage |
 
-          > The kernel has NoMount **compiled in but dormant**. The **NoMount Suite module activates it**. You need both.
+          > The kernel works on its own, but NoMount is **compiled in and dormant**. Without the **NoMount Suite module** it hides nothing.
 
-          ## 🔴 Step 3 (required): install NoMount Suite
+          ## 🟢 Step 3 (needed for hiding): install NoMount Suite
 
           After flashing the kernel and rebooting:
 
