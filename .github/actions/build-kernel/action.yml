@@ -1237,6 +1237,13 @@ runs:
         set -euo pipefail
         echo "::group::Apply SUSFS"
         bash "$GITHUB_WORKSPACE/.github/scripts/apply_susfs.sh"
+        # Work around susfs4ksu gki-android16-6.12 using undeclared 'p' in scripts/kallsyms.c
+        if [ -f "$COMMON_KERNEL_FOLDER/scripts/kallsyms.c" ] \
+          && grep -q 'for (p = ksu_susfs_prefixes; \*p; p++)' "$COMMON_KERNEL_FOLDER/scripts/kallsyms.c" \
+          && ! awk '/static bool is_ignored_symbol/,/^}/' "$COMMON_KERNEL_FOLDER/scripts/kallsyms.c" | grep -qE 'const char[[:space:]]+\*[[:space:]]*(const[[:space:]]+)?\*p[[:space:]]*;'; then
+          sed -i 's/for (p = ksu_susfs_prefixes; \*p; p++)/for (const char * const *p = ksu_susfs_prefixes; *p; p++)/' \
+            "$COMMON_KERNEL_FOLDER/scripts/kallsyms.c"
+        fi
         if [ "${{ env.OP_NMS }}" = true ]; then
           # SUSFS_ON=true makes the _hook step defer fix_selinux_seqno, because on
           # the builders that patch SUSFS into the KernelSU tree the enable patch
