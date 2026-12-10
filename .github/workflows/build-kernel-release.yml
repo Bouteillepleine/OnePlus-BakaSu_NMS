@@ -1421,7 +1421,6 @@ jobs:
 
           </details>
           EOF
-          python3 .github/scripts/firmware_note.py "${stock_rows[@]}" >> release_notes.md
           cat nomount_section.md >> release_notes.md
           [ ! -f features_section.md ] || cat features_section.md >> release_notes.md
           cat << EOF >> release_notes.md
@@ -1569,6 +1568,7 @@ jobs:
           
           EOF
           
+          python3 .github/scripts/firmware_note.py "${stock_rows[@]}" >> release_notes.md
           cat << EOF >> release_notes.md
 
           ---
