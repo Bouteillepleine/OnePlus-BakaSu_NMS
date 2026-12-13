@@ -528,6 +528,7 @@ jobs:
             echo "| 🧠 BORE scheduler | ${{ inputs.enable_bore && '✅' || '❌' }}${{ inputs.enable_bore && (inputs.bore_default_on && ' · active at boot' || ' · dormant, /proc/sys/kernel/sched_bore') || '' }} |"
             echo "| ⚡ Codegen | AutoFDO + MLGO applied automatically wherever the tree ships a profile and the toolchain carries the model |"
             echo "| 🛡️ CVE backports | ${cve_counts:+$cve_counts · }critical fixes from \`kernel_patches/common/cve/<kmi>\` @ \`${{ inputs.patches_ref || 'main' }}\` · per-device result below |"
+            echo "| 🕵️ VPNHide | ${{ inputs.enable_vpnhide && '✅ requested · kernel half only, needs the daemon + app' || '❌ · per-device `vpnhide` key only' }} |"
             echo "| 🧊 Re-Kernel module | ${{ inputs.rekernel_module && '✅ · \`ReKernel_DEVICE_….zip\` per device' || '❌' }} |"
             echo "| 🐞 Debug artifacts | ${{ inputs.debug && '✅' || '❌' }} |"
             echo ""
