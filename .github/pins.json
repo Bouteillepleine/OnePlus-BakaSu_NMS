@@ -9,5 +9,9 @@
     "gki-android14-6.1": "84b95fd9aa1e653a8a876ccfb7ef47cff4e47586",
     "gki-android15-6.6": "d04eb3aea3afe4e56863b5e6d4cdc25eca935e3e",
     "gki-android16-6.12": "13815a70fb2f25e01783d4dccf5aa031e9facdbc"
+  },
+  "vpnhide": {
+    "ref": "main",
+    "sha": "6022782536db4febb159e57a4efa957c1a3512ee"
   }
 }
