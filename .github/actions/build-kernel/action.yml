@@ -1473,7 +1473,7 @@ runs:
         set -euo pipefail
         echo "::group::Apply NTSync patch"
         cd "$COMMON_KERNEL_FOLDER"
-        NTSYNC_FOLDER="$KERNEL_PATCHES_FOLDER/common/ntsync"
+        NTSYNC_FOLDER="$BOUTEILLE_KERNEL_PATCHES_FOLDER/common/ntsync"
         GKI_KEY="${ANDROID_VER}-${KERNEL_VER}"
         BRANCH_SUFFIX=$(basename "$OP_BRANCH")
         
