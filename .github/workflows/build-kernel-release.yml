@@ -129,12 +129,6 @@ on:
         required: false
         type: string
         default: main
-      spoof_config_gz:
-        description: 'Report a stock config at /proc/config.gz instead of the real one (hides CONFIG_NOMOUNT, KSU, SUSFS, ADIOS). config = per device config stock_config key, on = every device built, off = never.'
-        required: false
-        type: choice
-        options: [config, 'on', 'off']
-        default: config
 
 jobs:
   set-op-model:
@@ -772,7 +766,6 @@ jobs:
           enable_bore: ${{ inputs.enable_bore }}
           bore_default_on: ${{ inputs.bore_default_on }}
           susfs_ref: ${{ matrix.susfs_sha || inputs.susfs_ref }}
-          spoof_config_gz: ${{ inputs.spoof_config_gz || 'config' }}
           clean: ${{ inputs.clean_build }}
           debug: ${{ inputs.debug }}
           nomount_ref: ${{ inputs.nomount_ref }}
@@ -1030,7 +1023,10 @@ jobs:
         run: |
           set -euo pipefail
 
-          rm -f ./downloaded-artifacts/ccache-binary.zip
+          # Only kernels and Re-Kernel modules are release assets; other artifact zips
+          # (the ccache binary) stay in CI.
+          find ./downloaded-artifacts -maxdepth 1 -type f -name '*.zip' \
+            ! -name 'AK3_*.zip' ! -name 'ReKernel_*.zip' -print -delete
 
           MOD_REPO="Bouteillepleine/NoMount-Suite"
           MOD_JSON=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${MOD_REPO}/releases/latest" 2>/dev/null || true)

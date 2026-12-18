@@ -1,6 +1,10 @@
-- **New devices:** OnePlus 11R (5.10.246), 15R (6.12.58), Nord CE4 (5.15.197), Nord CE5 (6.1.172), Nord CE6 (6.1.157), Pad Pro (6.1.141), Turbo 6 (6.6.118) and Turbo 6V (6.1.157).
-- <mark>**VPNHide, new and opt-in:**</mark> hides a VPN from selected apps by filtering the kernel's own answers per UID. Off on every device. It needs [VPNHide Next](https://github.com/soranerai/vpnhide_next)'s daemon and LSPosed app to hide anything, and adds a fixed `/dev/vpnhide_ctrl` node, so flashing it without the userspace leaves you more detectable, not less.
-- **Pinned sources:** `.github/pins.json` pins the root manager (BakaSU `main` @ `ee6f4c6d`), the VPNHide backend (`6022782`) and the per-KMI SUSFS commits, all v2.4.0 · rebuilding a tag now uses the same sources.
-- **SUSFS v2.4.0** moved to the 2026-12-13 commit (KernelSU sync, symbol list update) on every kernel.
-- **CVE-2026-63808** (exfat) now applies on 5.10 and 6.1 as well, through a second variant · still 25 unique fixes, per-kernel counts unchanged.
-- **5.10 GKI:** oplus binder descriptor KABI hooks.
+- **New kernels:** 5.10.246 for the OnePlus 11R · 5.15.197 for the Nord CE4 · 6.1.141 for the Pad Pro · 6.1.157 for the Nord CE6 and Turbo 6V · 6.1.172 for the Nord CE5 · 6.6.118 for the Turbo 6 · 6.12.58 for the 15R.
+- **13R, 13T, Ace 5, Ace 5 Ultra, Ace 6:** `uname -r` matches their latest OTAs, so Play Integrity stays green.
+- <mark>**VPNHide, new and opt-in:**</mark> hides a VPN from selected apps. Off on every device. It needs [VPNHide Next](https://github.com/soranerai/vpnhide_next)'s daemon and LSPosed app; without them its `/dev/vpnhide_ctrl` node makes you more detectable, not less.
+- **Droidspaces and NTSync** on for every device, with stock device numbers kept.
+- **BORE 7.0.2** on 6.12.
+- **NoMount 1.36.14:** close events as stock, faster big dirs, and concealed apps' priority calls answer as stock. NoMount Suite v1.3.222 is attached.
+- **SUSFS v2.4.0** moved to the 2026-12-13 commit (KernelSU sync, symbol list update).
+- **CVE-2026-63808** (exfat) now on 5.10 and 6.1 too · still 25 unique fixes.
+- **Pinned sources:** `.github/pins.json` pins BakaSU (`963810b7`), VPNHide (`6022782`) and SUSFS per KMI, so a rebuilt tag uses the same sources.
+- **BakaSU** 35307 → 35309.
