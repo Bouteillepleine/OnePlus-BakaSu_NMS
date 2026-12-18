@@ -1,0 +1,10 @@
+- **新内核：** OnePlus 11R 的 5.10.246 · Nord CE4 的 5.15.197 · Pad Pro 的 6.1.141 · Nord CE6 与 Turbo 6V 的 6.1.157 · Nord CE5 的 6.1.172 · Turbo 6 的 6.6.118 · 15R 的 6.12.58。
+- **13R、13T、Ace 5、Ace 5 Ultra、Ace 6：** `uname -r` 与其最新 OTA 一致，Play Integrity 保持通过。
+- <mark>**VPNHide（新增，可选）：**</mark>对选定应用隐藏 VPN。所有机型默认关闭。需要 [VPNHide Next](https://github.com/soranerai/vpnhide_next) 的守护进程与 LSPosed 应用；缺少它们时，`/dev/vpnhide_ctrl` 节点反而让你更容易被检测。
+- **Droidspaces 与 NTSync** 在所有机型上开启，并保留原厂设备号。
+- **BORE 7.0.2** 用于 6.12。
+- **NoMount 1.36.14：** close 事件与原厂一致、大目录更快，被隐藏应用的优先级调用按原厂应答。附带 NoMount Suite v1.3.222。
+- **SUSFS v2.4.0** 更新到 2026-12-13 的提交（KernelSU 同步、符号列表更新）。
+- **CVE-2026-63808**（exfat）现在也适用于 5.10 与 6.1 · 仍为 25 个独立修复。
+- **固定来源：** `.github/pins.json` 固定了 BakaSU（`963810b7`）、VPNHide（`6022782`）及各 KMI 的 SUSFS，重新构建同一标签将使用相同来源。
+- **BakaSU** 35307 → 35309。
