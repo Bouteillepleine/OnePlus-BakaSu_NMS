@@ -1090,6 +1090,11 @@ runs:
           fi
         fi
 
+        TT="$KERNEL_PLATFORM_FOLDER/KernelSU/kernel/manager/throne_tracker.c"
+        if grep -q susfs_parse_sus_path_app_strings "$TT" 2>/dev/null; then
+          sed -i '0,/^#ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER$/s//#ifdef CONFIG_KSU_SUSFS/' "$TT"
+        fi
+
         cd "$KERNEL_PLATFORM_FOLDER/KernelSU"
 
         KSU_COMMIT_SHA="$(git rev-parse HEAD 2>/dev/null || echo unknown)"
@@ -1129,7 +1134,6 @@ runs:
         {
           printf '%s\n' 'CONFIG_KSU=y'
           printf '%s\n' 'CONFIG_KSU_MULTI_MANAGER_SUPPORT=y'
-          printf '%s\n' 'CONFIG_KSU_TOOLKIT_SUPPORT=y'
           printf 'CONFIG_KSU_FULL_NAME_FORMAT="%s-⚡Ultra⚡@BakaSU"\n' "${TAG_NAME}"
         } >> "$DEFCONFIG"
 
@@ -2512,7 +2516,7 @@ runs:
             || { echo "::error::${sym} must remain enabled for the Android app sandbox"; exit 1; }
         done
 
-        for sym in CONFIG_KSU CONFIG_KSU_MULTI_MANAGER_SUPPORT CONFIG_KSU_TOOLKIT_SUPPORT; do
+        for sym in CONFIG_KSU CONFIG_KSU_MULTI_MANAGER_SUPPORT; do
           grep -q "^${sym}=y" "$OUT/.config" \
             || { echo "::error::${sym} was dropped by olddefconfig (not defined by the KSU source?)"; exit 1; }
         done
