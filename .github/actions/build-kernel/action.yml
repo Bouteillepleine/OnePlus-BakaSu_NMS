@@ -1064,13 +1064,22 @@ runs:
 
         chmod +x "$RSKSU_SETUP_SCRIPT"
 
-        if [ -z "$KSU_INPUT" ]; then
-          echo "No branch/hash provided — using default installer mode."
-          bash "$RSKSU_SETUP_SCRIPT"
-        else
-          echo "Using BakaSU branch/hash: $KSU_INPUT"
-          bash "$RSKSU_SETUP_SCRIPT" "$KSU_INPUT"
-        fi
+        # setup.sh clones and pulls without retrying, and falls back to the default branch if the checkout fails.
+        for try in 1 2 3; do
+          if bash "$RSKSU_SETUP_SCRIPT" ${KSU_INPUT:+"$KSU_INPUT"}; then
+            if [[ ! "$KSU_INPUT" =~ ^[0-9a-f]{40}$ ]] || [ "$(git -C KernelSU rev-parse HEAD)" = "$KSU_INPUT" ]; then
+              break
+            fi
+            echo "::warning::BakaSU is not at $KSU_INPUT after setup.sh"
+          fi
+          if [ "$try" = 3 ]; then
+            echo "::error::BakaSU setup failed 3 times"
+            exit 1
+          fi
+          echo "::warning::BakaSU setup failed (try $try/3), retrying in $((try * 15))s"
+          bash "$RSKSU_SETUP_SCRIPT" --cleanup || rm -rf KernelSU
+          sleep $((try * 15))
+        done
 
         if [ ! -d "$KERNEL_PLATFORM_FOLDER/KernelSU" ]; then
           echo "::error::KernelSU directory was not created by BakaSU setup."
