@@ -73,8 +73,10 @@ def build_rows(lang, ver):
     ref, sha = E("RN_KSU_REF"), E("RN_KSU_RESOLVED_HASH")
     rootv = ("`%s`" % ref) if re.fullmatch(r"[0-9a-f]{40}", ref) else "`%s` @ `%s`" % (ref, sha[:8] or "?")
     mod, cves = E("MOD_VER"), E("RN_CVE_COUNT")
+    nm = E("RN_NOMOUNT_REF")
+    nm = " @ [`%s`](https://github.com/Bouteillepleine/NoMount-Suite/commit/%s)" % (nm[:7], nm) if nm else ""
     rows = ["| | |", "|---|---|", "| %s | %s · %s |" % (ROOT, rootv, ver),
-            "| NoMount | %s%s |" % (E("NOMOUNT_VERSION"), " · Suite " + mod if mod else ""),
+            "| NoMount | %s%s |" % (E("NOMOUNT_VERSION") + nm, " · Suite " + mod if mod else ""),
             "| SUSFS | %s |" % (E("SUSFS_VER") or t["susfs_off"])]
     if cves:
         rows.append("| %s | %s · %s%s |" % (t["cve"], cves, E("RN_CVE_PER"), doc("docs/cve.md", t["list"])))
@@ -91,7 +93,9 @@ def build_rows(lang, ver):
         rows.append("| %s | %s |" % (t["debug"], t["debug_v"]))
     date = E("RN_RUN_DATE") or subprocess.run(["date", "-u", "+%Y-%m-%d %H:%M UTC"], capture_output=True, text=True).stdout.strip()
     built = E("GITHUB_SHA")
-    rows.append("| %s | [`%s`](%s/commit/%s) · %s |" % (t["commit"], built[:7], BASE, built, date))
+    kp = E("RN_PATCHES_REF")
+    kp = " · kernel_patches [`%s`](https://github.com/Bouteillepleine/kernel_patches/commit/%s)" % (kp[:7], kp) if kp else ""
+    rows.append("| %s | [`%s`](%s/commit/%s)%s · %s |" % (t["commit"], built[:7], BASE, built, kp, date))
     return rows
 
 
