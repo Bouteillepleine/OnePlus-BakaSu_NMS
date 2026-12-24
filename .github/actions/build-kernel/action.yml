@@ -1755,7 +1755,11 @@ runs:
     - name: Add ARM64 erratum 4118414
       if: ${{ env.KERNEL_VER != '6.18' }}
       shell: bash
-      run: python3 -I "$GITHUB_WORKSPACE/.github/scripts/add_erratum_4118414.py" "$COMMON_KERNEL_FOLDER"
+      run: |
+        set -euo pipefail
+        python3 -I "$GITHUB_WORKSPACE/.github/scripts/add_erratum_4118414.py" "$COMMON_KERNEL_FOLDER"
+        # Build Kernel stops when one of these is missing from the final .config
+        echo "EXTRA_REQUIRED_SYMS=${EXTRA_REQUIRED_SYMS:-} CONFIG_ARM64_ERRATUM_4118414" >> "$GITHUB_ENV"
 
     - name: Add Build based configs
       shell: bash
@@ -1773,6 +1777,11 @@ runs:
         CONFIG_DEBUG_ATOMIC_SLEEP=n
         CONFIG_GDB_SCRIPTS=n
         EOF
+        # 5.15 and newer already have it; without it AES-GCM (IKEv2 VPN) hashes in plain C
+        if [ "$KERNEL_VER" = 5.10 ]; then
+          echo "CONFIG_CRYPTO_GHASH_ARM64_CE=y" >> "$COMMON_KERNEL_FOLDER/arch/arm64/configs/gki_defconfig"
+          echo "EXTRA_REQUIRED_SYMS=${EXTRA_REQUIRED_SYMS:-} CONFIG_CRYPTO_GHASH_ARM64_CE" >> "$GITHUB_ENV"
+        fi
 
     - name: Add RUST build configs
       shell: bash
@@ -2234,19 +2243,8 @@ runs:
         else
           cp "$PATCH_FILE" ./adios.patch
 
-          if patch -p1 --ignore-whitespace -F 3 < adios.patch 2>&1 | tee /tmp/adios_patch.log; then
-            echo "ADIOS patch applied successfully"
-          else
-            echo "::warning::ADIOS patch reported an issue"
-            if grep -q "malformed patch" /tmp/adios_patch.log; then
-              patch -p1 --force --ignore-whitespace < adios.patch || true
-            fi
-            if find . -name "*.rej" -print -quit | grep -q .; then
-              echo "::error::ADIOS patch failed. Reject files:"
-              find . -name "*.rej" -exec echo "=== {} ===" \; -exec cat {} \;
-              exit 1
-            fi
-          fi
+          patch -p1 --ignore-whitespace -F 3 < adios.patch \
+            || { echo "::error::ADIOS patch did not apply"; exit 1; }
 
           rm -f adios.patch
         fi
@@ -2259,6 +2257,7 @@ runs:
             echo "CONFIG_MQ_IOSCHED_DEFAULT_ADIOS=y"
           } >> "$DEFCONFIG"
         fi
+        echo "EXTRA_REQUIRED_SYMS=${EXTRA_REQUIRED_SYMS:-} CONFIG_MQ_IOSCHED_ADIOS CONFIG_MQ_IOSCHED_DEFAULT_ADIOS" >> "$GITHUB_ENV"
 
         echo "✅ ADIOS I/O scheduler setup completed"
         echo "::endgroup::"
@@ -2572,8 +2571,7 @@ runs:
             || { echo "::error::${sym} must remain enabled for the Android app sandbox"; exit 1; }
         done
 
-        REQUIRED_SYMS="CONFIG_KSU CONFIG_KSU_MULTI_MANAGER_SUPPORT"
-        if [ "$KERNEL_VER" != 6.18 ]; then REQUIRED_SYMS="$REQUIRED_SYMS CONFIG_ARM64_ERRATUM_4118414"; fi
+        REQUIRED_SYMS="CONFIG_KSU CONFIG_KSU_MULTI_MANAGER_SUPPORT ${EXTRA_REQUIRED_SYMS:-}"
         for sym in $REQUIRED_SYMS; do
           grep -q "^${sym}=y" "$OUT/.config" \
             || { echo "::error::${sym} was dropped by olddefconfig (not defined by the KSU source?)"; exit 1; }
