@@ -73,12 +73,12 @@ SUSFS_PATCH="$(mktemp "${RUNNER_TEMP:-/tmp}/50_add_susfs.XXXXXX.patch")"
 cp "$SUSFS_PATCH_SRC" "$SUSFS_PATCH"
 
 drops=(--drop security/selinux/selinuxfs.c)
-if grep -q 'my_setprocattr' "$SUSFS_PATCH" && ! grep -rqs 'int my_setprocattr(' "$KSU_FOLDER/kernel"; then
+if grep -qE 'my_setprocattr|ksu_selinux_hide_running' "$SUSFS_PATCH" && ! grep -rqs 'int my_setprocattr(' "$KSU_FOLDER/kernel"; then
   if grep -rqs 'KSU_COMPAT_HAS_SUSFS_FEATURE_SELINUX_HIDE' "$KSU_FOLDER/kernel"; then
     drops+=(--drop security/selinux/hooks.c)
     echo "the KSU tree owns selinux_hide; dropping the SUSFS hooks.c hunks"
   else
-    echo "::error::apply_susfs: SUSFS calls my_setprocattr() but the KSU tree neither exports it nor implements selinux_hide itself"
+    echo "::error::apply_susfs: SUSFS hooks SELinux hiding in hooks.c but the KSU tree does not implement selinux_hide itself"
     exit 1
   fi
 fi
@@ -201,8 +201,8 @@ if grep -q '#ifndef KSU_NO_PREINIT' fs/exec.c && ! grep -q '^#define KSU_NO_PREI
   fi
 fi
 
-if grep -q 'my_setprocattr' security/selinux/hooks.c && ! grep -rqs 'int my_setprocattr(' "$KSU_FOLDER/kernel"; then
-  echo "::error::apply_susfs: security/selinux/hooks.c still calls my_setprocattr() without a KSU definition"
+if grep -qE 'my_setprocattr|ksu_selinux_hide_running' security/selinux/hooks.c && ! grep -rqs 'int my_setprocattr(' "$KSU_FOLDER/kernel"; then
+  echo "::error::apply_susfs: SUSFS SELinux hiding reached security/selinux/hooks.c, BakaSU would turn its own off"
   exit 1
 fi
 if grep -qE 'ksu_selinux_hide_enabled|fake_status|initialize_fake_status|fake_status_initialize_key|my_sel_open_handle_status' security/selinux/selinuxfs.c; then
