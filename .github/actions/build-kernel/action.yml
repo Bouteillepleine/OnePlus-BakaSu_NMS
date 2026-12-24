@@ -632,6 +632,11 @@ runs:
         fi
         
         echo "CLANG_VERSION_SHORT=$short" >> "$GITHUB_ENV"
+        # 5.10 has no compiler-version.h, so ccache would not notice a new compiler.
+        if [ "$KERNEL_VER" = 5.10 ]; then
+          "$CLANG_BIN/clang" --version | grep -v '^InstalledDir' > "$RUNNER_TEMP/clang-version.txt"
+          echo "CCACHE_EXTRAFILES=$RUNNER_TEMP/clang-version.txt" >> "$GITHUB_ENV"
+        fi
         echo "$CLANG_BIN" >> $GITHUB_PATH
         echo "LIBCLANG_PATH=$CLANG_BIN/../lib" >> "$GITHUB_ENV"
         
@@ -760,6 +765,8 @@ runs:
         # each object on its own inputs, so a new commit only recompiles what it touched.
         # susfs_ref arrives as the run's resolved commit; key it as auto so a pin bump keeps the cache.
         if [[ "$FP_SUSFS" =~ ^[0-9a-f]{40}$ ]]; then FP_SUSFS=auto; fi
+        if [[ "$FP_PATCHES" =~ ^[0-9a-f]{40}$ ]]; then FP_PATCHES=main; fi
+        if [[ "$FP_NOMOUNT" =~ ^[0-9a-f]{40}$ ]]; then FP_NOMOUNT=main; fi
         cfg="$(jq -Sc 'del(.ktimestamp, .kcompiler, .stock_release)' <<<"$FP_CONFIG")"
         fp="$(printf '%s\0' \
           "$FP_OPT" "$FP_MLGO" "$FP_AFDO" "$FP_ADIOS" "$FP_BORE" "$FP_BORE_ON" \
@@ -841,7 +848,12 @@ runs:
           while [ $attempt -le $max_attempts ]; do
             echo "🔄 Attempt $attempt/$max_attempts: cloning $url ($branch)${depth:+ [depth=$depth]}"
             
-            git clone "${clone_args[@]}" "$url" "$dir" && {
+            if [[ "$branch" =~ ^[0-9a-f]{40}$ ]]; then
+              git init -q "$dir" && git -C "$dir" fetch -q --depth 1 "$url" "$branch" \
+                && git -C "$dir" checkout -q FETCH_HEAD
+            else
+              git clone "${clone_args[@]}" "$url" "$dir"
+            fi && {
               echo "✅ Success"
               return 0
             }
