@@ -100,6 +100,8 @@ On `6.12.69` firmware you can also flash our `android16-6.12.81` or `android16-6
 
 Each release's `00_DOWNLOADS.md` lists every ZIP with its SHA256.
 
+OnePlus 16 (6.18) testers: see [op16-test](https://github.com/Bouteillepleine/OnePlus-BakaSu_NMS/releases/tag/op16-test). It has BakaSU root only: no SUSFS, no NoMount, and nobody has reported booting it yet. Warning: 17.0.2.302 raises the TrustZone anti-rollback level. After updating to 302, never flash 301 or older firmware; the 17.0.0.152 EDL package can no longer restore the phone. gbl-root-hawi users should stay on 301.
+
 ## Installation
 
 You need an unlocked bootloader, a backup of your stock `boot.img`, and [Kernel Flasher](https://github.com/fatalcoder524/KernelFlasher/releases).
