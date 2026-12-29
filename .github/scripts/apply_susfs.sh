@@ -136,8 +136,11 @@ fi
 
 tm=fs/proc/task_mmu.c
 before="$(md5sum "$tm" | cut -d' ' -f1)"
-sed -i -E 's@^([[:blank:]]{3,})end = VMA_PAD_START\(vma\);[[:blank:]]*$@\1end = vma->vm_end;@' "$tm"
-sed -i -E '/^[[:blank:]]{3,}__fold_filemap_fixup_entry\(/d' "$tm"
+# Where the kernel has them, a redirected library needs both or its lines in /proc/<pid>/maps overlap.
+grep -rqs 'define VMA_PAD_START' include/linux/ ||
+  sed -i -E 's@^([[:blank:]]{3,})end = VMA_PAD_START\(vma\);[[:blank:]]*$@\1end = vma->vm_end;@' "$tm"
+grep -rqs '__fold_filemap_fixup_entry(' include/linux/ ||
+  sed -i -E '/^[[:blank:]]{3,}__fold_filemap_fixup_entry\(/d' "$tm"
 [ "$before" = "$(md5sum "$tm" | cut -d' ' -f1)" ] || echo "neutralised susfs OPEN_REDIRECT VMA_PAD_START/__fold refs in $tm"
 
 if grep -q 'set_nameidata(nd, old_dfd, fake_filename, NULL)' fs/namei.c; then
