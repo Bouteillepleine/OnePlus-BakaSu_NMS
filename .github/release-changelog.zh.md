@@ -1,10 +1,10 @@
-- **新内核：** OnePlus 11R 的 5.10.246 · Nord CE4 的 5.15.197 · Pad Pro 的 6.1.141 · Nord CE6 与 Turbo 6V 的 6.1.157 · Nord CE5 的 6.1.172 · Turbo 6 的 6.6.118 · 15R 的 6.12.58。
-- **13R、13T、Ace 5、Ace 5 Ultra、Ace 6：** `uname -r` 与其最新 OTA 一致，Play Integrity 保持通过。
-- <mark>**VPNHide（新增，可选）：**</mark>对选定应用隐藏 VPN。所有机型默认关闭。需要 [VPNHide Next](https://github.com/soranerai/vpnhide_next) 的守护进程与 LSPosed 应用；缺少它们时，`/dev/vpnhide_ctrl` 节点反而让你更容易被检测。
-- **Droidspaces 与 NTSync** 在所有机型上开启，并保留原厂设备号。
-- **BORE 7.0.2** 用于 6.12。
-- **NoMount 1.36.14：** close 事件与原厂一致、大目录更快，被隐藏应用的优先级调用按原厂应答。附带 NoMount Suite v1.3.222。
-- **SUSFS v2.4.0** 更新到 2026-12-13 的提交（KernelSU 同步、符号列表更新）。
-- **CVE-2026-63808**（exfat）现在也适用于 5.10 与 6.1 · 仍为 25 个独立修复。
-- **固定来源：** `.github/pins.json` 固定了 BakaSU（`963810b7`）、VPNHide（`6022782`）及各 KMI 的 SUSFS，重新构建同一标签将使用相同来源。
-- **BakaSU** 35307 → 35309。
+- **NoMount 1.36.19**，并附带 NoMount Suite v1.4.2：更新或卸载文件被模块替换的应用时，不再损坏 data 分区。
+- **一加 12（17.0.2.300）：** 修复无限重启。
+- **BORE 7.0.6** 现也用于 6.1 与 6.6。任务在暂停或更改优先级时保留其评分。
+- **SUSFS** 更新到 12 月 29 日的版本：隐藏的文件、挂载和容器留下的痕迹更少。
+- **存储：** f2fs 与共享存储最多新增四项修复，视内核而定。
+- **BBRv3 与 NTSync：** 修正丢包处理与线程等待。
+- **6.12.81 与 6.12.92：** `/proc/version` 显示与固件相同的编译器。
+- **BakaSU：** 被重定向的库在 `/proc/<pid>/maps` 中与原厂一致。
+- **安装程序：** 在 Magisk 警告处取消时，会以错误结束，而不再显示“Done!”。
+- **BakaSU** 35347 → 35354。

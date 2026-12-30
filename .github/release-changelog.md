@@ -1,10 +1,10 @@
-- **New kernels:** 5.10.246 for the OnePlus 11R · 5.15.197 for the Nord CE4 · 6.1.141 for the Pad Pro · 6.1.157 for the Nord CE6 and Turbo 6V · 6.1.172 for the Nord CE5 · 6.6.118 for the Turbo 6 · 6.12.58 for the 15R.
-- **13R, 13T, Ace 5, Ace 5 Ultra, Ace 6:** `uname -r` matches their latest OTAs, so Play Integrity stays green.
-- <mark>**VPNHide, new and opt-in:**</mark> hides a VPN from selected apps. Off on every device. It needs [VPNHide Next](https://github.com/soranerai/vpnhide_next)'s daemon and LSPosed app; without them its `/dev/vpnhide_ctrl` node makes you more detectable, not less.
-- **Droidspaces and NTSync** on for every device, with stock device numbers kept.
-- **BORE 7.0.2** on 6.12.
-- **NoMount 1.36.14:** close events as stock, faster big dirs, and concealed apps' priority calls answer as stock. NoMount Suite v1.3.222 is attached.
-- **SUSFS v2.4.0** moved to the 2026-12-13 commit (KernelSU sync, symbol list update).
-- **CVE-2026-63808** (exfat) now on 5.10 and 6.1 too · still 25 unique fixes.
-- **Pinned sources:** `.github/pins.json` pins BakaSU (`963810b7`), VPNHide (`6022782`) and SUSFS per KMI, so a rebuilt tag uses the same sources.
-- **BakaSU** 35307 → 35309.
+- **NoMount 1.36.19**, with NoMount Suite v1.4.2 attached: updating or removing an app whose file a module replaces no longer damages the data partition.
+- **OnePlus 12 on 17.0.2.300:** boot loop fixed.
+- **BORE 7.0.6** now on 6.1 and 6.6 too. Tasks keep their score when they are paused or change priority.
+- **SUSFS** of 29 December: hidden files, mounts and containers leave fewer traces.
+- **Storage:** up to four more fixes for f2fs and shared storage, depending on the kernel.
+- **BBRv3 and NTSync:** corrections for packet loss and for waiting threads.
+- **6.12.81 and 6.12.92:** `/proc/version` shows the same compiler as the firmware.
+- **BakaSU:** a redirected library looks like stock in `/proc/<pid>/maps`.
+- **Installer:** cancelling at the Magisk warning ends with an error instead of "Done!".
+- **BakaSU** 35347 → 35354.
